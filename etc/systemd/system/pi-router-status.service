@@ -1,0 +1,17 @@
+[Unit]
+Description=Raspberry Pi router status page
+After=NetworkManager.service
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/pi-router/status.py
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_UNIX AF_NETLINK
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

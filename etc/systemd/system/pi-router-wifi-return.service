@@ -1,0 +1,10 @@
+[Unit]
+Description=Recover Wi-Fi uplink after AP trial
+Conflicts=pi-router-wifi-trial.service
+After=pi-router-wifi-trial.service NetworkManager.service
+StartLimitIntervalSec=0
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/pi-router/wifi_trial.py restore
+Restart=on-failure
+RestartSec=10

@@ -1,0 +1,6 @@
+[Unit]
+Description=Automatically recover upstream Wi-Fi
+[Timer]
+OnActiveSec=120s
+AccuracySec=1s
+RemainAfterElapse=no

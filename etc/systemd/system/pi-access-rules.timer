@@ -1,0 +1,8 @@
+[Unit]
+Description=Update LAN access schedule
+[Timer]
+OnBootSec=2s
+OnCalendar=*-*-* *:*:00
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

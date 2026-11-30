@@ -1,0 +1,9 @@
+[Unit]
+Description=Router WAN profile API
+[Socket]
+ListenStream=/run/pi-wan-profile.sock
+Accept=yes
+SocketMode=0660
+SocketGroup=pi-router-web
+[Install]
+WantedBy=sockets.target

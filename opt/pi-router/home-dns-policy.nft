@@ -1,0 +1,8 @@
+destroy table ip pi_dns_policy
+table ip pi_dns_policy {
+    chain lan_dns {
+        type nat hook prerouting priority -105; policy accept;
+        iifname "wlan0" ip daddr != { 192.168.0.1, 192.168.0.2 } udp dport 53 dnat to 192.168.0.1
+        iifname "wlan0" ip daddr != { 192.168.0.1, 192.168.0.2 } tcp dport 53 dnat to 192.168.0.1
+    }
+}

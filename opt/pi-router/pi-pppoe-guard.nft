@@ -1,0 +1,9 @@
+destroy table inet pi_pppoe_guard
+table inet pi_pppoe_guard {
+    chain provider_input {
+        type filter hook input priority -10; policy accept;
+        iifname { "eth0", "ppp0" } ct state established,related accept
+        iifname "ppp0" meta l4proto ipv6-icmp accept
+        iifname { "eth0", "ppp0" } drop
+    }
+}

@@ -1,0 +1,71 @@
+#!/usr/bin/python3 -I
+import argparse
+from fcntl import flock, LOCK_EX
+import getpass
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import sys
+from tempfile import NamedTemporaryFile
+
+# This directory and its modules are installed root-owned.
+sys.path.insert(0,"/opt/pi-router")
+
+
+def password():
+    value=getpass.getpass("Новый пароль панели (12–128 символов): ")
+    if not 12 <= len(value) <= 128:
+        raise ValueError("Нужен пароль длиной от 12 до 128 символов.")
+    if value != getpass.getpass("Повтори новый пароль: "):
+        raise ValueError("Пароли различаются.")
+    store_password(Path("/var/lib/pi-router"),value)
+    print("Пароль admin изменён. Действующие сеансы потребуют повторного входа.")
+
+
+def store_password(directory,value):
+    identity=directory.stat()
+    salt=secrets.token_bytes(16)
+    record={"salt":salt.hex(),"hash":hashlib.pbkdf2_hmac("sha256",value.encode(),salt,300000).hex()}
+    with NamedTemporaryFile(mode="w",dir=directory,delete=False) as out:
+        os.fchown(out.fileno(),identity.st_uid,identity.st_gid)
+        json.dump(record,out)
+        out.flush()
+        os.fsync(out.fileno())
+    os.replace(out.name,directory/"admin-hash.json")
+
+
+def reset_settings(action):
+    from access_rules import CONFIG, apply, read_rules
+    from home_network import change_pool, DEFAULT_POOL
+    prompt = ("Снять все блокировки, расписания и ограничения скорости?" if action=="access" else
+              f"Вернуть пул {DEFAULT_POOL[0]}–{DEFAULT_POOL[1]} и аренду 1 час? LAN кратковременно переподключится.")
+    if input(prompt+" Введи СБРОС для подтверждения: ") != "СБРОС":
+        print("Отменено.")
+        return
+    with open("/run/pi-wan-profile.lock","a") as lock:
+        flock(lock,LOCK_EX)
+        if action=="dhcp":
+            change_pool({"start":DEFAULT_POOL[0],"end":DEFAULT_POOL[1],"seconds":"3600"})
+        else:
+            old=read_rules()
+            apply({})
+            try:
+                CONFIG.unlink(missing_ok=True)
+            except OSError:
+                apply(old)
+                raise
+    print("Готово.")
+
+
+if __name__ == "__main__":
+    parser=argparse.ArgumentParser(description="Локальное восстановление панели Pi через sudo.")
+    parser.add_argument("action",choices=("password","access","dhcp"),help="Пароль панели, правила доступа или диапазон и время аренды DHCP.")
+    command=parser.parse_args().action
+    if os.geteuid() != 0 or not sys.stdin.isatty():
+        sys.exit("Запусти через sudo из терминала Raspberry Pi.")
+    try:
+        password() if command=="password" else reset_settings(command)
+    except (ValueError,OSError) as ex:
+        sys.exit(str(ex))

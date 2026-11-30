@@ -1,0 +1,6 @@
+[Unit]
+Description=Refresh HaGeZi Multi LIGHT domain list
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/pi-router/adfilter.py

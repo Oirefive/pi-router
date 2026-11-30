@@ -1,0 +1,11 @@
+[Unit]
+Description=Validate and save a NetworkManager WAN profile
+[Service]
+ExecStart=/usr/bin/python3 /opt/pi-router/wan_backend.py
+StandardInput=socket
+StandardOutput=socket
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/etc/NetworkManager/system-connections /run
+NoNewPrivileges=yes
+PrivateTmp=yes

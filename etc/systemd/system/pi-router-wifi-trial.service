@@ -1,0 +1,6 @@
+[Unit]
+Description=Temporary wireless AP test
+After=NetworkManager.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/pi-router/wifi_trial.py start

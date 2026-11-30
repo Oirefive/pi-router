@@ -1,0 +1,425 @@
+{
+  "enabled": true,
+  "revision": "preset-v1",
+  "groups": {
+    "youtube": {
+      "name": "YouTube",
+      "domains": [
+        "googlevideo.com",
+        "wide-youtube.l.google.com",
+        "youtu.be",
+        "youtube-nocookie.com",
+        "youtube-ui.l.google.com",
+        "youtube.com",
+        "youtube.googleapis.com",
+        "youtubeembeddedplayer.googleapis.com",
+        "youtubei.googleapis.com",
+        "youtubekids.com",
+        "yt-video-upload.l.google.com",
+        "yt.be",
+        "yt3.ggpht.com",
+        "yt3.googleusercontent.com",
+        "ytimg.com",
+        "ytimg.l.google.com"
+      ],
+      "active": true
+    },
+    "tiktok": {
+      "name": "TikTok",
+      "domains": [
+        "muscdn.com",
+        "musical.ly",
+        "tik-tokapi.com",
+        "tiktok.com",
+        "tiktokcdn-eu.com",
+        "tiktokcdn-us.com",
+        "tiktokcdn.com",
+        "tiktokd.net",
+        "tiktokd.org",
+        "tiktokv.com",
+        "tiktokv.eu",
+        "tiktokv.us",
+        "tiktokw.us",
+        "ttwstatic.com"
+      ],
+      "active": true
+    },
+    "instagram": {
+      "name": "Instagram",
+      "domains": [
+        "cdninstagram.com",
+        "ig.me",
+        "igcdn.com",
+        "igtv.com",
+        "instagr.am",
+        "instagram.com"
+      ],
+      "active": true
+    },
+    "anixart": {
+      "name": "Anixart",
+      "domains": [
+        "anixart-app.com",
+        "api-s.anixsekai.com"
+      ],
+      "active": true
+    },
+    "telegram": {
+      "name": "Telegram",
+      "domains": [
+        "cdn-telegram.org",
+        "t.me",
+        "tdesktop.com",
+        "telegra.ph",
+        "telegram-cdn.org",
+        "telegram.dog",
+        "telegram.me",
+        "telegram.org",
+        "telesco.pe",
+        "tg.dev",
+        "tx.me"
+      ],
+      "active": false
+    },
+    "anime": {
+      "name": "Аниме",
+      "domains": [
+        "anidub-dostup.ru",
+        "anifilm.tv",
+        "anilib.me",
+        "anilib.ru",
+        "anilibria-dostup.ru",
+        "anilibria.anilib.top",
+        "anilibria.info",
+        "anilibria.iss.ink",
+        "anilibria.iss.one",
+        "anilibria.tv",
+        "anim.pirat.one",
+        "animang.one",
+        "anime-go.biz",
+        "anime-l-comic.com",
+        "anime-land.su",
+        "anime-net.ru",
+        "anime-portal.ru",
+        "anime-serials.ru",
+        "anime-share.ru",
+        "anime.rule34.world",
+        "anime.seriez.pro",
+        "animedia.tv",
+        "animedia.uz",
+        "animedom.cyou",
+        "animedub.ru",
+        "animedub.today",
+        "animeego.org",
+        "animego.co",
+        "animego.ink",
+        "animego.onl",
+        "animego.online",
+        "animego.org",
+        "animego.store",
+        "animego.watch",
+        "animehot.xyz",
+        "animekun.ru",
+        "animelib.me",
+        "animelis.ru",
+        "animelord.boo",
+        "animen.ru",
+        "animeray.ru",
+        "animerus.xyz",
+        "animestorm.net",
+        "animetaboo.xyz",
+        "animetron.net",
+        "animevost.club",
+        "animevost.tech",
+        "animevost.tv",
+        "anistar.appspot.com",
+        "aniu.ru",
+        "anixart.fun",
+        "anixart.one",
+        "babylon-anime.com",
+        "baza.animevost.tv",
+        "baza1.animevost.tv",
+        "baza2.animevost.tv",
+        "dl0.anilib.top",
+        "dl1.anilib.top",
+        "dl2.anilib.top",
+        "dl3.anilib.top",
+        "dostup-anime.ru",
+        "dubbedanime.biz",
+        "eroanimejk.com",
+        "gazo.e-r-o-anime.xyz",
+        "gorod-anime.online",
+        "hanime.tv",
+        "hanime.watch",
+        "hanime1.biz",
+        "hanime4u.com",
+        "ichibannukerueroanime.blog.jp",
+        "m1.animedia.pro",
+        "m10.animedia.pro",
+        "m11.animedia.pro",
+        "m12.animedia.pro",
+        "m13.animedia.pro",
+        "m14.animedia.pro",
+        "m15.animedia.pro",
+        "m16.animedia.pro",
+        "m17.animedia.pro",
+        "m19.animedia.pro",
+        "m2.animedia.pro",
+        "m20.animedia.pro",
+        "m21.animedia.pro",
+        "m22.animedia.pro",
+        "m23.animedia.pro",
+        "m24.animedia.pro",
+        "m25.animedia.pro",
+        "m26.animedia.pro",
+        "m27.animedia.pro",
+        "m28.animedia.pro",
+        "m29.animedia.pro",
+        "m3.animedia.pro",
+        "m30.animedia.pro",
+        "m31.animedia.pro",
+        "m32.animedia.pro",
+        "m34.animedia.pro",
+        "m35.animedia.pro",
+        "m36.animedia.pro",
+        "m37.animedia.pro",
+        "m38.animedia.pro",
+        "m4.animedia.pro",
+        "m40.animedia.pro",
+        "m42.animedia.pro",
+        "m43.animedia.pro",
+        "m44.animedia.pro",
+        "m45.animedia.pro",
+        "m5.animedia.pro",
+        "m6.animedia.pro",
+        "m7.animedia.pro",
+        "m9.animedia.pro",
+        "miranime.net",
+        "online.animedia.pro",
+        "s1.torrent-anime.pro",
+        "smotretanimehd.com",
+        "tr.anidub.com",
+        "tt.animedia.pro",
+        "tt.animedia.tv",
+        "javascriptjutsu.com",
+        "jut-su.com",
+        "jut-su.life",
+        "jut-su.moe",
+        "jut.su",
+        "jutsu.ru",
+        "wikianime.club",
+        "www.anilibria.tv",
+        "www.anime-tube.win",
+        "www.animedia.tv",
+        "www.animefurry.com",
+        "www.animejpg.com",
+        "www.animelovepillow.com",
+        "www.watchanime.video",
+        "yummyani.me",
+        "yummyanime.net",
+        "yummyanime.org",
+        "yummyanime.tv"
+      ],
+      "active": true
+    },
+    "discord": {
+      "name": "Discord",
+      "domains": [
+        "dis.gd",
+        "discord-activities.com",
+        "discord-attachments-uploads-prd.storage.googleapis.com",
+        "discord.app",
+        "discord.co",
+        "discord.com",
+        "discord.design",
+        "discord.dev",
+        "discord.gg",
+        "discord.gift",
+        "discord.gifts",
+        "discord.media",
+        "discord.new",
+        "discord.store",
+        "discordactivities.com",
+        "discordapp.com",
+        "discordapp.net",
+        "discordcdn.com",
+        "discordmerch.com",
+        "discordpartygames.com",
+        "discordsays.com",
+        "discordsez.com",
+        "discordstatus.com"
+      ],
+      "active": true
+    },
+    "whatsapp": {
+      "name": "WhatsApp",
+      "domains": [
+        "wa.me",
+        "whatsapp.biz",
+        "whatsapp.com",
+        "whatsapp.net"
+      ],
+      "active": true
+    },
+    "signal": {
+      "name": "Signal",
+      "domains": [
+        "signal.art",
+        "signal.group",
+        "signal.link",
+        "signal.me",
+        "signal.org",
+        "signal.tube",
+        "whispersystems.org"
+      ],
+      "active": true
+    },
+    "facebook-messenger": {
+      "name": "Facebook / Messenger",
+      "domains": [
+        "facebook.com",
+        "facebook.net",
+        "fb.com",
+        "fb.me",
+        "fb.watch",
+        "fbcdn.net",
+        "fbmessenger.com",
+        "fbsbx.com",
+        "m.me",
+        "messenger.com"
+      ],
+      "active": true
+    },
+    "threads": {
+      "name": "Threads",
+      "domains": [
+        "threads.com",
+        "threads.net"
+      ],
+      "active": true
+    },
+    "x-twitter": {
+      "name": "X (Twitter)",
+      "domains": [
+        "t.co",
+        "tweetdeck.com",
+        "twimg.com",
+        "twitter.com",
+        "twitteroauth.com",
+        "twtrdns.net",
+        "twttr.com",
+        "twttr.net",
+        "twvid.com",
+        "x.com"
+      ],
+      "active": true
+    },
+    "twitch": {
+      "name": "Twitch",
+      "domains": [
+        "7tv.app",
+        "7tv.io",
+        "betterttv.net",
+        "ext-twitch.tv",
+        "ffzap.com",
+        "frankerfacez.com",
+        "jtvnw.net",
+        "live-video.net",
+        "ttvnw.net",
+        "twitch.tv",
+        "twitchcdn.net",
+        "twitchsvc.net"
+      ],
+      "active": true
+    },
+    "soundcloud": {
+      "name": "SoundCloud",
+      "domains": [
+        "sndcdn.com",
+        "soundcloud.cloud",
+        "soundcloud.com"
+      ],
+      "active": true
+    },
+    "spotify": {
+      "name": "Spotify",
+      "domains": [
+        "audio-ak-spotify-com.akamaized.net",
+        "audio4-ak-spotify-com.akamaized.net",
+        "heads-ak-spotify-com.akamaized.net",
+        "heads4-ak-spotify-com.akamaized.net",
+        "pscdn.co",
+        "scdn.co",
+        "spoti.fi",
+        "spotify.com",
+        "spotify.link",
+        "spotify.map.fastly.net",
+        "spotify.map.fastlylb.net",
+        "spotifycdn.com",
+        "spotifycdn.net"
+      ],
+      "active": true
+    },
+    "hdrezka": {
+      "name": "HDRezka",
+      "domains": [
+        "hd-rezka.tv",
+        "hdrezka.ac",
+        "hdrezka.ag",
+        "hdrezka.app",
+        "hdrezka.me",
+        "hdrezka.tech",
+        "hdrezka.tv",
+        "hdrzk.org",
+        "rezka-ua.in",
+        "rezka.ag",
+        "rezka.cc",
+        "rezka.fi",
+        "rezka.land",
+        "rezka.my",
+        "rezka.tv",
+        "rezkify.com",
+        "voidboost.cc"
+      ],
+      "active": true
+    },
+    "roblox": {
+      "name": "Roblox",
+      "domains": [
+        "rblx.co",
+        "rblx.com",
+        "rbx.com",
+        "rbxcdn.com",
+        "rbxinfra.net",
+        "rbxlabs.com",
+        "roblox-api.arkoselabs.com",
+        "roblox.com",
+        "robloxlabs.com"
+      ],
+      "active": true
+    },
+    "itch.io": {
+      "name": "itch.io",
+      "domains": [
+        "itch.io",
+        "itch.zone"
+      ],
+      "active": true
+    },
+    "modrinth": {
+      "name": "Modrinth",
+      "domains": [
+        "modrinth.com"
+      ],
+      "active": true
+    },
+    "nexus-mods": {
+      "name": "Nexus Mods",
+      "domains": [
+        "nexus-cdn.com",
+        "nexusmods.com"
+      ],
+      "active": true
+    }
+  }
+}

@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+[ "$1" = wlan0 ] || exit 0
+[ "${CONNECTION_UUID:-}" = 81d15e38-db5b-45ce-bacd-36ce4ee7b22c ] || exit 0
+case "$2" in
+up|reapply|dhcp4-change)
+    /usr/sbin/ip -4 -o addr show dev wlan0 | grep -q 'inet 192\.168\.0\.1/24 ' || exit 0
+    /usr/sbin/ip address replace 192.168.0.2/32 dev wlan0
+    # Clients with an older DHCP lease still send DNS queries to the former gateway.
+    /usr/sbin/nft -f - <<'RULES'
+destroy table ip pi_previous_gateway
+table ip pi_previous_gateway {
+    chain legacy_dns {
+        type nat hook prerouting priority dstnat; policy accept;
+        iifname "wlan0" ip daddr 192.168.0.2 udp dport 53 dnat to 192.168.0.1
+        iifname "wlan0" ip daddr 192.168.0.2 tcp dport 53 dnat to 192.168.0.1
+    }
+}
+RULES
+    ;;
+down)
+    /usr/sbin/nft destroy table ip pi_previous_gateway
+    /usr/sbin/ip address del 192.168.0.2/32 dev wlan0 2>/dev/null || :
+    ;;
+esac

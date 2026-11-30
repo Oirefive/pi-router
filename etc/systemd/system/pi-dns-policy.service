@@ -1,0 +1,10 @@
+[Unit]
+Description=Use the router for traditional DNS requests from home Wi-Fi
+After=NetworkManager.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /opt/pi-router/home-dns-policy.nft
+ExecStop=/usr/sbin/nft destroy table ip pi_dns_policy
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Protect the Pi on the provider-facing interfaces
+Before=NetworkManager.service
+After=local-fs.target nftables.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/nft -f /opt/pi-router/pi-pppoe-guard.nft
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

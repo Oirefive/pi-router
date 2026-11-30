@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Вход · Маршрутизатор Pi 5</title>
+<style>
+:root{--bg:#08100e;--panel:#101b17;--line:#31483e;--ink:#e6f4ec;--soft:#adc2b6;--accent:#90f6af;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:1rem/1.5 system-ui,sans-serif;min-height:100vh}
+header{padding:1rem clamp(1.25rem,5vw,5rem);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.8rem;background:#0c1511}
+header b{font:700 1.1rem var(--mono);color:var(--accent)}header span{border-left:1px solid var(--line);padding-left:.8rem;color:var(--soft);font-size:.9rem}
+main{display:grid;place-items:center;min-height:calc(100svh - 4rem);padding:2rem 1rem;background-image:radial-gradient(#23392e 1px,transparent 1px);background-size:22px 22px}
+article{width:min(100%,28rem);border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--panel);border-radius:10px;padding:clamp(1.3rem,5vw,2.25rem);box-shadow:0 24px 96px #0006}
+h1{margin:0 0 1.65rem;font-size:clamp(1.7rem,5vw,2.2rem);line-height:1.15;letter-spacing:-.045em}
+label{display:block;color:var(--soft);font-size:.9rem;margin:.95rem 0 .35rem}input,.submit{font:inherit;width:100%;border-radius:5px;padding:.72rem .85rem}
+input{border:1px solid var(--line);background:#09130f;color:var(--ink);min-width:0}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pass{display:flex;background:#09130f;border:1px solid var(--line);border-radius:5px}.pass input{border:0;flex:1}.pass button{border:0;background:transparent;color:var(--accent);font:.8rem var(--mono);padding:0 .8rem;cursor:pointer}
+.submit{margin-top:1.4rem;background:var(--accent);color:#082511;border:0;font-weight:700;cursor:pointer}.submit:hover{background:#b1ffca}
+details{margin-top:1.3rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.9rem}summary{cursor:pointer;color:var(--soft)}
+code{color:var(--accent);font-family:var(--mono);overflow-wrap:anywhere}.alert{background:#32231b;border-left:3px solid #ffbc8c;color:#ffd7ba;padding:.65rem .8rem}
+</style></head><body><header><b>&gt;_ PI 5</b><span>Маршрутизатор</span></header><main><article><h1>Вход в панель</h1>@@ALERT@@
+<form method="post" action="/login"><input type="hidden" name="csrf" value="@@CSRF@@"><input type="hidden" name="next" value="@@NEXT@@">
+<label for="user">Логин</label><input id="user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" required>
+<label for="pw">Пароль</label><div class="pass"><input id="pw" type="password" name="password" autocomplete="current-password" maxlength="128" required><button type="button" id="show" hidden aria-controls="pw" aria-pressed="false">Показать</button></div>
+<button class="submit">Войти</button></form><details><summary>Забыли пароль?</summary><p>В терминале Raspberry Pi или в SSH-сеансе под пользователем с правом sudo выполни <code>sudo pi-router-recover password</code>. Введи новый пароль дважды. Сетевые настройки сохранятся.</p></details></article></main>
+<script>const button=document.querySelector('#show'),field=document.querySelector('#pw');button.hidden=false;button.onclick=()=>{const visible=field.type==='password';field.type=visible?'text':'password';button.textContent=visible?'Скрыть':'Показать';button.setAttribute('aria-pressed',String(visible))};</script></body></html>

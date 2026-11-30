@@ -1,0 +1,6 @@
+[Unit]
+Description=Refresh home device inventory, queues and maintenance window
+After=NetworkManager.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/pi-router/household.py

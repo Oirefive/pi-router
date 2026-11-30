@@ -1,0 +1,6 @@
+[Unit]
+Description=Restore scheduled LAN access rules
+After=NetworkManager.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/pi-router/access_rules.py
