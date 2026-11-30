@@ -213,6 +213,15 @@ class SecurePanel(Panel):
             return
         if not self.authorized():
             return
+        if route.path == "/assets/author-avatar.jpg":
+            avatar = (console_view.ROOT / "author-avatar.jpg").read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/jpeg")
+            self.send_header("Content-Length", str(len(avatar)))
+            self.send_header("Cache-Control", "private, max-age=3600")
+            self.end_headers()
+            self.wfile.write(avatar)
+            return
         if route.path == "/wifi/repeater-status":
             try:
                 fragment=repeater_card.details(rule_request({"action":"repeater-state"})).encode()

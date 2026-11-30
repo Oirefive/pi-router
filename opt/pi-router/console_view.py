@@ -9,6 +9,10 @@ ROOT = Path(__file__).parent
 CSS = (ROOT / "console.css").read_text()
 JS = (ROOT / "dashboard.js").read_text()
 EVENT_JS = (ROOT / "event_list.js").read_text()
+AUTHOR_LINK = '''<a class="author-link" href="https://github.com/Oirefive" target="_blank"
+rel="noopener noreferrer" aria-label="Автор проекта: @Oirefive на GitHub (в новой вкладке)">
+<img src="/assets/author-avatar.jpg" width="36" height="36" alt="">
+<span><small>Автор на GitHub</small><strong>@Oirefive</strong></span></a>'''
 MOSCOW = ZoneInfo("Europe/Moscow")
 GROUPS = [
     ("Мониторинг", ("/", "/traffic", "/logs")),
@@ -53,8 +57,8 @@ def layout(path, body, nav, signout):
     title = escape(nav[path])
     return f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark"><title>{title} · Pi Router</title><style>{CSS}</style></head><body>
-<a class="skip" href="#main">К содержимому</a><header class="mobile"><b><i>&gt;_</i> Pi Router</b><button id="menu" aria-expanded="false" aria-controls="rail">Меню</button></header>
-<aside id="rail"><div class="brand"><i>&gt;_</i><span>Pi Router</span></div><nav aria-label="Разделы панели">{"".join(groups)}</nav><div class="rail-foot"><code>{WIFI_GATEWAY}</code>{signout}</div></aside>
+<a class="skip" href="#main">К содержимому</a><header class="mobile"><b><i>&gt;_</i> Pi Router</b>{AUTHOR_LINK}<button id="menu" aria-expanded="false" aria-controls="rail">Меню</button></header>
+<aside id="rail"><div class="brand"><i>&gt;_</i><span>Pi Router</span></div><nav aria-label="Разделы панели">{"".join(groups)}</nav><footer class="rail-footer">{AUTHOR_LINK}<div class="rail-foot"><code>{WIFI_GATEWAY}</code>{signout}</div></footer></aside>
 <main id="main"><header class="page-head"><div><p class="crumb">{group_name}</p><h1>{title}</h1></div></header>{body}</main>
 <script>const menu=document.getElementById('menu');menu.onclick=()=>{{const open=document.body.classList.toggle('menu-open');menu.setAttribute('aria-expanded',String(open));}};document.addEventListener('keydown',e=>{{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){{menu.click();menu.focus();}}}});</script></body></html>'''
 

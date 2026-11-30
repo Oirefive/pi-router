@@ -2,14 +2,20 @@
 
 Локальная панель управления домашним роутером на Raspberry Pi 5 с Raspberry Pi OS. Панель открывается по HTTPS на `192.168.0.1`. За подключение к провайдеру и домашний Wi-Fi отвечает NetworkManager. Службы systemd поднимают панель, правила сети и сбор статистики после включения питания.
 
+**Автор проекта**
+
+<a href="https://github.com/Oirefive"><img src="opt/pi-router/author-avatar.jpg" width="40" height="40" align="middle" alt="Аватар Oirefive"></a> &nbsp;[**@Oirefive**](https://github.com/Oirefive) · [Обсуждение ошибок и предложений](https://github.com/Oirefive/pi-router/issues)
+
 ## Скриншоты панели
+
+На скриншотах — показания Raspberry Pi 5 и история за час. На компьютере выбран график загрузки процессора, на телефоне — температуры.
 
 ![Обзор на компьютере. Показатели Raspberry Pi 5, график загрузки процессора и состояние PPPoE](docs/screenshots/dashboard-desktop.png)
 
 <details>
 <summary>Посмотреть обзор на телефоне</summary>
 
-<img src="docs/screenshots/dashboard-mobile.png" width="320" alt="Мобильный обзор панели. Под показателями устройства расположены график нагрузки, состояние роутера и последние события">
+<img src="docs/screenshots/dashboard-mobile.png" width="320" alt="Обзор на телефоне с подписью автора в шапке, графиком температуры процессора и состоянием PPPoE">
 
 </details>
 
